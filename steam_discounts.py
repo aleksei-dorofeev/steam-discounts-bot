@@ -46,15 +46,18 @@ def get_price(app_id):
     return None
 
 def send_to_channel(text):
+    print(f"DEBUG CHANNEL_ID: '{CHANNEL_ID}' (тип: {type(CHANNEL_ID)})")
     url = f"https://api.telegram.org/bot{BOT_TOKEN}/sendMessage"
     payload = {
-        "chat_id": CHANNEL_ID,
+        "chat_id": int(CHANNEL_ID),
         "text": text,
         "parse_mode": "HTML",
         "disable_web_page_preview": False
     }
     r = requests.post(url, json=payload)
     print(f"Telegram: {r.status_code}")
+    if r.status_code != 200:
+        print(f"Ошибка Telegram: {r.text}")
 
 def main():
     print("🚀 Проверка скидок...")
